@@ -4,88 +4,64 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#070b14">
-    <meta name="description" content="Baixe o S20 OS para Android e conheça a versão mais recente do aplicativo.">
-    <title>S20 OS Download Center</title>
+    <meta name="description" content="N.E.X.U.S. — Núcleo Operacional. Um ecossistema tecnológico em desenvolvimento.">
+    <title>N.E.X.U.S. — Núcleo Operacional</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <main class="page-shell">
-      <header class="topbar" aria-label="S20 OS">
-        <a class="brand" href="#inicio" aria-label="S20 OS, início">
-          <span class="brand-mark" aria-hidden="true">S</span>
-          <span>S20 <span class="brand-light">OS</span></span>
+    <main class="page-shell" id="inicio">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="N.E.X.U.S., início">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>N.E.X.U.S.<small>NÚCLEO OPERACIONAL</small></span>
         </a>
-        <span class="topbar-label"><span class="status-dot"></span> PROTÓTIPO ANDROID</span>
+        <nav aria-label="Navegação principal">
+          <a href="#ecossistema">Ecossistema</a>
+          <a href="#downloads">Downloads</a>
+        </nav>
+        <span class="topbar-label"><span class="status-dot"></span> ECOSSISTEMA EM DESENVOLVIMENTO</span>
       </header>
 
-      <section class="hero" id="inicio" aria-labelledby="page-title">
+      <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> UM NÚCLEO LOCAL PARA DISPOSITIVOS CONECTADOS</p>
-          <h1 id="page-title">S20 OS<span class="title-period">.</span></h1>
-          <p class="intro">Uma experiência Android que reúne o núcleo N.E.X.U.S., descoberta Bluetooth e diagnóstico USB em um só aplicativo.</p>
-          <a class="download-button" href="https://github.com/ahg259940-arch/S20-OS/releases/latest/download/s20-os.apk">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3.75v11.5m0 0 4.25-4.25M12 15.25l-4.25-4.25M4.75 16.5v2.25c0 .83.67 1.5 1.5 1.5h11.5c.83 0 1.5-.67 1.5-1.5V16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Baixar para Android</span>
-            <span class="button-arrow" aria-hidden="true">↗</span>
-          </a>
-          <p class="download-note">APK de depuração · versão 1.0 · Android 8.0 ou superior</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> NÚCLEO OPERACIONAL</p>
+          <h1 id="page-title">N.E.X.U.S<span class="title-period">.</span></h1>
+          <p class="intro">Um ecossistema tecnológico em construção, reunindo sistemas, dispositivos e ferramentas em diferentes frentes de desenvolvimento.</p>
+          <a class="download-button" href="#downloads"><span>Explorar downloads</span><span class="button-arrow" aria-hidden="true">↓</span></a>
+          <p class="download-note">Sistemas integrados, com seus estágios apresentados com clareza.</p>
         </div>
-
-        <div class="device-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="device-glow"></div>
-          <div class="watch-strap strap-top"></div>
-          <div class="watch-strap strap-bottom"></div>
-          <div class="watch-case">
-            <div class="watch-screen">
-              <div class="screen-top"><span>S20</span><span class="screen-signal">● ● ●</span></div>
-              <div class="watch-time">09<span>:</span>41</div>
-              <div class="watch-date">QUARTA-FEIRA · 24</div>
-              <div class="watch-ring"><span>82<small>%</small></span></div>
-              <div class="screen-bottom"><span>74 BPM</span><span>12.8K PASSOS</span></div>
-            </div>
-          </div>
-          <div class="floating-chip chip-top"><span class="chip-pulse"></span> S20 ULTRA</div>
-          <div class="floating-chip chip-bottom"><span>↗</span> CONCEITO VISUAL</div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-grid"></div><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="core-node"><span class="core-glyph">N</span><span>N.E.X.U.S.</span><small>OPERATIONAL CORE</small></div>
+          <span class="node-label label-one">CORE / 01</span><span class="node-label label-two">SYSTEMS / 04</span><span class="node-label label-three">LINK: ACTIVE</span>
         </div>
       </section>
 
-      <section class="details" aria-label="Informações do aplicativo">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> DETALHES DO APP</p>
-            <h2>Uma base funcional, pronta para evoluir.</h2>
-          </div>
-          <span class="version-pill">VERSÃO 1.0</span>
+      <section class="ecosystem section" id="ecossistema" aria-labelledby="ecosystem-title">
+        <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> FRENTES DO ECOSSISTEMA</p><h2 id="ecosystem-title">Uma estrutura. Diferentes linhas de trabalho.</h2></div><span class="section-index">01 — 04</span></div>
+        <div class="track-grid">
+          <article class="track-card"><span class="track-number">01</span><div><h3>N.E.X.U.S. Core</h3><p>Núcleo operacional e runtime do ecossistema.</p></div><span class="status status-built">IMPLEMENTADO</span></article>
+          <article class="track-card"><span class="track-number">02</span><div><h3>S20 OS</h3><p>Sistema para dispositivos vestíveis. Protocolo e integração ainda em validação.</p></div><span class="status status-dev">EM DESENVOLVIMENTO</span></article>
+          <article class="track-card"><span class="track-number">03</span><div><h3>Conectividade</h3><p>Integração entre dispositivos e comunicação.</p></div><span class="status status-plan">PLANEJADO</span></article>
+          <article class="track-card"><span class="track-number">04</span><div><h3>Desenvolvimento</h3><p>Ferramentas, experimentos e projetos futuros.</p></div><span class="status status-plan">PLANEJADO</span></article>
         </div>
-        <div class="info-grid">
-          <article class="info-card">
-            <span class="card-icon" aria-hidden="true">01</span>
-            <h3>Compatibilidade</h3>
-            <p>Android 8.0 ou superior</p>
-          </article>
-          <article class="info-card">
-            <span class="card-icon" aria-hidden="true">02</span>
-            <h3>Arquivo</h3>
-            <p>Build de demonstração · instalação direta</p>
-          </article>
-          <article class="info-card">
-            <span class="card-icon" aria-hidden="true">03</span>
-            <h3>Dispositivo</h3>
-            <p>Protocolo do relógio ainda em validação</p>
-          </article>
-        </div>
-        <p class="install-note">O N.E.X.U.S. e os dados operacionais ficam no dispositivo. A busca Bluetooth lista aparelhos próximos; conexão e comandos do LS7076 ainda não estão implementados. O diagnóstico USB da FuelBand é experimental e requer telefone Android com USB OTG.</p>
-        <p class="install-note"><span aria-hidden="true">i</span> Na primeira instalação, o Android pode pedir permissão para instalar apps desta origem.</p>
       </section>
 
-      <footer class="footer">
-        <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">S</span><span>S20 <span class="brand-light">OS</span></span></a>
-        <span>PROJETO EXPERIMENTAL · FEITO PARA EXPLORAR</span>
-      </footer>
+      <section class="downloads section" id="downloads" aria-labelledby="downloads-title">
+        <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> CENTRAL DE DOWNLOADS</p><h2 id="downloads-title">Versões disponíveis</h2></div><span class="section-index">02 — RELEASES</span></div>
+        <article class="release-card">
+          <div class="release-id"><span class="release-icon">S20</span><div><span class="release-family">N.E.X.U.S. / VESTÍVEIS</span><h3>S20 OS <span>v1.0.0</span></h3></div></div>
+          <p class="release-description">Aplicativo Android para dispositivos vestíveis.</p>
+          <p class="debug-note"><span aria-hidden="true">!</span> Compilação de desenvolvimento/debug. Recursos e compatibilidade podem mudar.</p>
+          <div class="release-actions">
+            <a class="download-button" href="https://github.com/ahg259940-arch/S20-OS/releases/latest/download/s20-os.apk" download><span>Baixar APK</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+            <a class="release-link" href="https://github.com/ahg259940-arch/S20-OS/releases/latest">Ver página da Release <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <p class="future-note">Novos projetos poderão ser adicionados a esta central quando houver versões disponíveis.</p>
+      </section>
+
+      <footer class="footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">N</span><span>N.E.X.U.S.<small>NÚCLEO OPERACIONAL</small></span></a><span>ECOSSISTEMA TECNOLÓGICO · EM EVOLUÇÃO</span></footer>
     </main>
   </body>
 </html>
