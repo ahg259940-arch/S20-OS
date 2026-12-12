@@ -1,5 +1,7 @@
 # S20 OS 1.0
 
+Instruções para publicar o APK como GitHub Release e habilitar o site no GitHub Pages: [PUBLICACAO.md](PUBLICACAO.md).
+
 Para apresentar o estado do produto a uma empresa, consulte [APRESENTACAO.md](APRESENTACAO.md), que reúne resumo executivo, fala sugerida, roteiro de demonstração e capacidades já verificáveis.
 
 Aplicativo Android nativo em Kotlin e Jetpack Compose, criado como companheiro experimental para o smartwatch S20 Ultra LS7076. O app mantém os módulos S20 e incorpora o runtime real do projeto N.E.X.U.S. para identidade, análise local, memória, objetivos, tarefas e proteção PETAL. A comunicação proprietária com o relógio ainda depende da identificação do protocolo.

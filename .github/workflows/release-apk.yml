@@ -25,6 +25,18 @@ jobs:
         with:
           ref: ${{ inputs.tag_name }}
 
+      - name: Impedir alteração de uma Release existente
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ inputs.tag_name }}
+        run: |
+          existing_release=$(gh release list --repo "$GH_REPO" --json tagName --jq 'any(.[]; .tagName == env.TAG_NAME)')
+          if [ "$existing_release" = "true" ]; then
+            echo "A Release $TAG_NAME já existe. Este workflow não altera Releases existentes." >&2
+            exit 1
+          fi
+
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
