@@ -1,5 +1,7 @@
 # S20 OS 1.0
 
+Para apresentar o estado do produto a uma empresa, consulte [APRESENTACAO.md](APRESENTACAO.md), que reúne resumo executivo, fala sugerida, roteiro de demonstração e capacidades já verificáveis.
+
 Aplicativo Android nativo em Kotlin e Jetpack Compose, criado como companheiro experimental para o smartwatch S20 Ultra LS7076. O app mantém os módulos S20 e incorpora o runtime real do projeto N.E.X.U.S. para identidade, análise local, memória, objetivos, tarefas e proteção PETAL. A comunicação proprietária com o relógio ainda depende da identificação do protocolo.
 
 ## Requisitos e compilação
@@ -13,7 +15,8 @@ Compile localmente com `gradle assembleDebug`. A compilação requer acesso de r
 
 ## Módulos
 
-- **S20 Home:** estado atual, informação de versão e atalhos.
+- **N.E.X.U.S. central:** abre como experiência principal do aplicativo e concentra identidade, análise local, memória, objetivos, tarefas, projetos e PETAL.
+- **S20 Home:** painel de estado e atalhos para as capacidades do dispositivo.
 - **S20 AI:** respostas locais básicas para ajuda, Bluetooth/conexão e hora. Não chama serviços online.
 - **S20 Connect:** busca BLE com as APIs Android e permissões solicitadas em tempo de execução. Resultados são dispositivos detectados; não representam vínculo ou conexão.
 - **S20 Bridge:** estrutura visual de estado; não envia mensagens até o protocolo LS7076 ser conhecido.
@@ -22,9 +25,22 @@ Compile localmente com `gradle assembleDebug`. A compilação requer acesso de r
 - **Air Keyboard:** rascunho de texto local; envio remoto ainda pendente.
 - **Apps:** lista navegável dos módulos.
 - **Settings:** versão, tema, dados Android e estado informativo dos serviços.
-- **N.E.X.U.S.:** abre a PWA real do N.E.X.U.S. em uma WebView local; o núcleo CommonJS roda no processo Android via Node Mobile.
+- **Integração S20 OS + N.E.X.U.S.:** o núcleo CommonJS roda no processo Android via Node Mobile e a interface real do N.E.X.U.S. abre na WebView local. O S20 Connect e as demais capacidades Android continuam acessíveis pela navegação do aplicativo.
 
-## Integração do N.E.X.U.S.
+## Experiência integrada S20 OS + N.E.X.U.S.
+
+O aplicativo abre no N.E.X.U.S. e mantém o S20 OS como camada de recursos Android. A navegação do mesmo app dá acesso ao N.E.X.U.S., descoberta BLE, diagnóstico da FuelBand por USB, configurações e aos módulos que ainda aguardam implementação. A meta é que o N.E.X.U.S. seja a interface e o contexto comum dos aparelhos compatíveis, com cada integração aparecendo como capacidade real no núcleo; abrir telas e encontrar dispositivos, por si só, não significa que eles compartilhem dados ou comandos.
+
+Hoje o núcleo N.E.X.U.S. e seus dados locais rodam dentro do APK Android, então essa instância funciona sem depender de um servidor externo. O estado de BLE/LS7076 ainda não é sincronizado com a memória do N.E.X.U.S. Para a FuelBand, a tela identifica o dispositivo USB, solicita autorização Android e inspeciona interfaces HID; a leitura de relatórios ainda não foi confirmada. Portanto, não há leitura de firmware, bateria ou atividade implementada/confirmada. A pulseira não executa o aplicativo: precisa de um telefone Android host com USB OTG, cabo/adaptador compatível e autorização USB. O app Android pode ser instalado em aparelhos Nexus com Android 8 ou superior, mas a compilação e instalação precisam ser validadas em cada modelo real.
+
+Para transformar a experiência em extensão entre celulares sem Bluetooth, o próximo transporte é Wi‑Fi/rede local com pareamento autenticado, autorização por aparelho, contrato de dados compartilhados e reconexão. Isso pode ligar dois celulares compatíveis quando ambos estiverem na rede, mas não substitui o rádio do acessório: se o LS7076 só oferecer BLE, ele não poderá ser controlado com o Bluetooth dele desligado. A FuelBand usa cabo/USB OTG no telefone host. Não se deve tratar dispositivos encontrados por BLE/USB como confiáveis nem apresentar sincronização enquanto o transporte e o protocolo não existirem.
+
+### Como usar o que já está disponível
+
+1. Instale o APK em um Android 8 ou superior e abra **N.E.X.U.S.** para iniciar o núcleo local.
+2. Use o menu do mesmo aplicativo para acessar **S20 Connect** e procurar dispositivos BLE. O resultado é descoberta; não confirma protocolo ou sincronização com o LS7076.
+3. Para a Nike FuelBand, use um telefone com USB OTG, conecte a pulseira e abra **Nike FuelBand**. Toque em **Atualizar dispositivos USB** para ver os dispositivos e em **Autorizar e inspecionar USB HID** para solicitar permissão e inspecionar as interfaces. Isso não lê relatórios nem confirma acesso a firmware, bateria ou atividade.
+4. Os módulos Remote Screen, Air Mouse, Air Keyboard e Bridge mostram seus limites enquanto o receptor/protocolo necessário não estiver disponível.
 
 O código integrado em `nexus-runtime-source/` vem do repositório N.E.X.U.S. no commit `0413a88ea2a0637f53989f2427b37c012f97bd6b`. O Gradle copia o core JavaScript, a interface e os módulos de identidade, memória, objetivos/tarefas, PETAL e Minecraft para os assets do APK. A identidade N.E.X.U.S. e suas APIs permanecem separadas dos composables do S20 OS.
 
@@ -35,6 +51,12 @@ O gateway `/api/minecraft/agent/observations` permanece indisponível: o servido
 PETAL informa o estado parcial documentado pelo próprio projeto. Não há biometria, Keystore integrado, hardware PETAL, aprovação humana confiável, criptografia dos dados operacionais ou execução de ações sensíveis. Os SDKs OpenAI/Gemini também não são empacotados no APK nesta etapa; o processamento local funciona e não chama provedores externos por padrão.
 
 Valide o núcleo copiado sem tocar nos dados do app com `node --test tests/nexus-runtime.integration.test.js`. O teste usa uma cópia temporária e verifica identidade, memória, objetivos, tarefas e limites PETAL. O teste Android instrumentado exercita a inicialização do runtime e a proteção por token.
+
+## Nike FuelBand por USB
+
+A tela reconhece a identificação USB `VID 11AC / PID 6565`, solicita a autorização Android e inspeciona as interfaces e endpoints expostos, filtrando interfaces HID. A versão atual ainda não confirmou a leitura de relatórios HID: não lê nem apresenta firmware, bateria ou dados de atividade. A documentação Android de USB host descreve o fluxo de autorização do usuário e acesso ao dispositivo.
+
+O fluxo precisa ser validado com a pulseira física, cabo OTG e permissões reais; FuelBand SE não foi validada. A inspeção de interfaces não comprova comunicação de dados e não envia comandos à pulseira. USB não cria uma ponte de rede nem sincroniza dados com outros celulares.
 
 ## Bluetooth e protocolo LS7076
 

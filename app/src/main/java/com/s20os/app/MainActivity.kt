@@ -39,13 +39,14 @@ private val Panel = Color(0xFF171922)
 private val Accent = Color(0xFFA78BFA)
 private val Muted = Color(0xFF9A9BAC)
 private data class Module(val route: String, val title: String, val icon: String, val detail: String)
+private val nexusCore = Module("nexus", "N.E.X.U.S.", "◉", "Núcleo central integrado")
 private val modules = listOf(
     Module("home", "S20 Home", "⌂", "Painel do dispositivo"), Module("ai", "S20 AI", "✦", "Assistente local"),
     Module("connect", "S20 Connect", "ᛒ", "Bluetooth e dispositivos"), Module("bridge", "S20 Bridge", "⇄", "Camada de comunicação"),
     Module("screen", "Remote Screen", "▣", "Tela remota"), Module("mouse", "Air Mouse", "⌖", "Controle por gestos"),
     Module("keyboard", "Air Keyboard", "⌨", "Teclado de controle"), Module("apps", "Apps", "▦", "Módulos instalados"),
     Module("settings", "Settings", "⚙", "Preferências e diagnóstico"),
-    Module("nexus", "N.E.X.U.S.", "◉", "Núcleo inteligente integrado")
+    Module("fuelband", "Nike FuelBand", "⌚", "Bluetooth clássico e diagnóstico USB")
 )
 
 class MainActivity : ComponentActivity() {
@@ -67,6 +68,17 @@ class MainActivity : ComponentActivity() {
                 ModalDrawerSheet(drawerContainerColor = Color(0xFF111219)) {
                     Text("S20 OS", color = Accent, fontSize = 21.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 24.dp, vertical = 22.dp))
                     HorizontalDivider(color = Panel)
+                    NavigationDrawerItem(
+                        label = { Text("N.E.X.U.S. · Núcleo") },
+                        icon = { Text(nexusCore.icon, color = Accent, fontSize = 18.sp) },
+                        selected = entry?.destination?.route == nexusCore.route,
+                        onClick = {
+                            nav.navigate(nexusCore.route) { launchSingleTop = true }
+                            scope.launch { drawerState.close() }
+                        },
+                        modifier = Modifier.padding(horizontal = 12.dp)
+                    )
+                    HorizontalDivider(color = Panel, modifier = Modifier.padding(vertical = 8.dp))
                     LazyColumn(Modifier.weight(1f).padding(vertical = 10.dp)) {
                         items(modules, key = { it.route }) { module ->
                             NavigationDrawerItem(
@@ -84,7 +96,8 @@ class MainActivity : ComponentActivity() {
                 }
             }
         ) {
-            NavHost(navController = nav, startDestination = "home", modifier = Modifier.fillMaxSize().background(Ink)) {
+            NavHost(navController = nav, startDestination = nexusCore.route, modifier = Modifier.fillMaxSize().background(Ink)) {
+                composable(nexusCore.route) { ModuleScreen(nexusCore, nav) { scope.launch { drawerState.open() } } }
                 modules.forEach { module -> composable(module.route) { ModuleScreen(module, nav) { scope.launch { drawerState.open() } } } }
             }
         }
@@ -132,6 +145,7 @@ class MainActivity : ComponentActivity() {
         }
         Spacer(Modifier.height(18.dp))
         when (module.route) {
+            "fuelband" -> FuelBandScreen { action -> withBluetoothPermission(action) }
             "home" -> {
                 Box(Modifier.fillMaxWidth().height(150.dp).background(Panel, RoundedCornerShape(22.dp)).padding(18.dp)) {
                     Column {

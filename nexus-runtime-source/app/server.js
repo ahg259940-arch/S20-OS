@@ -44,9 +44,8 @@ function fail(response, status, code, message) {
 
 function sameOriginRequest(request, requireOrigin = false) {
   const host = request.headers.host;
-  if (host !== "127.0.0.1:4317" && host !== "localhost:4317" && host !== "[::1]:4317" &&
-      host !== `127.0.0.1:${process.env.NEXUS_PREVIEW_PORT || "4317"}` &&
-      host !== `localhost:${process.env.NEXUS_PREVIEW_PORT || "4317"}`) return false;
+  const port = process.env.NEXUS_PREVIEW_PORT || "4317";
+  if (!["127.0.0.1", "localhost", "[::1]"].some(address => host === `${address}:${port}`)) return false;
   const origin = request.headers.origin;
   if (!origin) return !requireOrigin;
   if (requireOrigin && request.headers["sec-fetch-site"] && request.headers["sec-fetch-site"] !== "same-origin") return false;
